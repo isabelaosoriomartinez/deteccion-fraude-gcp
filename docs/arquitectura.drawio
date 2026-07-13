@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="fraude-gcp" name="Arquitectura Fraude GCP">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="titulo" value="Detección de Fraude en Transacciones en Tiempo Real: Arquitectura GCP" style="text;html=1;fontSize=22;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="20" width="1000" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="marco" value="Google Cloud Platform (proyecto: deteccion-fraude)" style="rounded=1;html=1;dashed=1;strokeColor=#4284F3;fillColor=#F6F8FB;verticalAlign=top;align=left;spacing=12;fontSize=14;fontColor=#4284F3;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1520" height="700" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="generador" value="Cloud Run&#10;Generador de transacciones (Python)" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_run;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="100" y="180" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pubsub1" value="Cloud Pub/Sub&#10;Tópico: transacciones-stream" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_pubsub;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="350" y="180" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="dataflow" value="Cloud Dataflow&#10;Beam streaming: reglas + ventanas 5 min" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_dataflow;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="600" y="180" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bigquery" value="BigQuery&#10;fraude.transacciones / alertas / errores" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=bigquery;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="880" y="180" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="looker" value="Looker Studio&#10;Dashboard en tiempo real" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=data_studio;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="180" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="storage" value="Cloud Storage&#10;Staging / temp de Dataflow" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_storage;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="350" y="480" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="pubsub2" value="Cloud Pub/Sub&#10;Tópico: alertas-fraude" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_pubsub;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="600" y="480" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="funcion" value="Cloud Functions&#10;procesar-alerta-fraude" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_functions;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="880" y="480" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="bqml" value="BigQuery ML&#10;modelo_fraude (regresión logística)" style="sketch=0;html=1;dashed=0;whitespace=wrap;fillColor=#5184F3;strokeColor=none;shape=mxgraph.gcp2.hexIcon;prIcon=cloud_machine_learning;fontSize=12;fontColor=#5F6368;align=center;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="480" width="70" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="1. eventos JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="generador" target="pubsub1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="2. suscripción" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="pubsub1" target="dataflow"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="3. todas las transacciones + errores (dead letter)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="dataflow" target="bigquery"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="4. solo sospechosas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="dataflow" target="pubsub2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="5. activa la función" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="pubsub2" target="funcion"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="6. registra en fraude.alertas" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="funcion" target="bigquery"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="7. entrena / predice" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;startArrow=classic;" edge="1" parent="1" source="bigquery" target="bqml"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="8. consultas en vivo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#5F6368;strokeWidth=2;fontSize=11;" edge="1" parent="1" source="bigquery" target="looker"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="staging / temp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9AA0A6;strokeWidth=2;dashed=1;fontSize=11;" edge="1" parent="1" source="dataflow" target="storage"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

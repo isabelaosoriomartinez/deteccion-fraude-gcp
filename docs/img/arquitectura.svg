@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1520 880" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 Z" fill="#5f6368"/>
+    </marker>
+    <marker id="flechaInicio" markerWidth="10" markerHeight="8" refX="1" refY="4" orient="auto">
+      <path d="M10,0 L0,4 L10,8 Z" fill="#5f6368"/>
+    </marker>
+
+    <!-- ============ ICONOS ESTILO GCP (48x48) ============ -->
+    <g id="ic-pubsub">
+      <line x1="24" y1="24" x2="24" y2="9"  stroke="#669DF6" stroke-width="4"/>
+      <line x1="24" y1="24" x2="10" y2="35" stroke="#669DF6" stroke-width="4"/>
+      <line x1="24" y1="24" x2="38" y2="35" stroke="#669DF6" stroke-width="4"/>
+      <circle cx="24" cy="24" r="7.5" fill="#4285F4"/>
+      <circle cx="24" cy="8"  r="5" fill="#4285F4"/>
+      <circle cx="10" cy="36" r="5" fill="#4285F4"/>
+      <circle cx="38" cy="36" r="5" fill="#4285F4"/>
+    </g>
+
+    <g id="ic-dataflow">
+      <rect x="9"  y="6"  width="30" height="5.5" rx="2.75" fill="#4285F4"/>
+      <rect x="15" y="14.5" width="18" height="5.5" rx="2.75" fill="#669DF6"/>
+      <rect x="20" y="23" width="8"  height="5.5" rx="2.75" fill="#4285F4"/>
+      <rect x="15" y="31.5" width="18" height="5.5" rx="2.75" fill="#669DF6"/>
+      <rect x="9"  y="40" width="30" height="5.5" rx="2.75" fill="#4285F4"/>
+    </g>
+
+    <g id="ic-bigquery">
+      <circle cx="21" cy="21" r="13" fill="none" stroke="#4285F4" stroke-width="5"/>
+      <line x1="31.5" y1="31.5" x2="41" y2="41" stroke="#4285F4" stroke-width="6.5" stroke-linecap="round"/>
+      <rect x="14"   y="20" width="3.5" height="8"  fill="#669DF6"/>
+      <rect x="19.5" y="15" width="3.5" height="13" fill="#669DF6"/>
+      <rect x="25"   y="18" width="3.5" height="10" fill="#669DF6"/>
+    </g>
+
+    <g id="ic-bqml">
+      <use xlink:href="#ic-bigquery"/>
+      <path d="M40 1 L42.2 6.8 L48 9 L42.2 11.2 L40 17 L37.8 11.2 L32 9 L37.8 6.8 Z" fill="#F9AB00"/>
+    </g>
+
+    <g id="ic-functions">
+      <path d="M15 9 C 7.5 16, 7.5 32, 15 39" stroke="#4285F4" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M33 9 C 40.5 16, 40.5 32, 33 39" stroke="#4285F4" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="24" cy="24" r="5.5" fill="#669DF6"/>
+    </g>
+
+    <g id="ic-run">
+      <circle cx="24" cy="24" r="17" fill="none" stroke="#669DF6" stroke-width="5" stroke-dasharray="21 8"/>
+      <path d="M19 15 L35 24 L19 33 Z" fill="#4285F4"/>
+    </g>
+
+    <g id="ic-storage">
+      <rect x="7" y="9"  width="34" height="13" rx="2.5" fill="#4285F4"/>
+      <rect x="7" y="26" width="34" height="13" rx="2.5" fill="#669DF6"/>
+      <rect x="12" y="14.5" width="9" height="3" fill="#ffffff"/>
+      <circle cx="35" cy="15.5" r="2.2" fill="#ffffff"/>
+      <rect x="12" y="31.5" width="9" height="3" fill="#ffffff"/>
+      <circle cx="35" cy="32.5" r="2.2" fill="#ffffff"/>
+    </g>
+
+    <g id="ic-looker">
+      <rect x="7" y="7" width="34" height="34" rx="7" fill="none" stroke="#4285F4" stroke-width="4.5"/>
+      <rect x="14" y="25" width="4.5" height="9"  fill="#4285F4"/>
+      <rect x="21.5" y="19" width="4.5" height="15" fill="#669DF6"/>
+      <rect x="29" y="14" width="4.5" height="20" fill="#4285F4"/>
+    </g>
+  </defs>
+
+  <!-- ============ FONDO Y TÍTULO ============ -->
+  <rect x="0" y="0" width="1520" height="880" fill="#ffffff"/>
+  <text x="760" y="42" text-anchor="middle" font-size="26" font-weight="bold" fill="#202124">Detección de Fraude en Transacciones en Tiempo Real: Arquitectura GCP</text>
+
+  <!-- Límite del proyecto GCP -->
+  <rect x="30" y="70" width="1460" height="790" rx="14" fill="#F8F9FA" stroke="#4285F4" stroke-width="2" stroke-dasharray="10 6"/>
+  <text x="55" y="100" font-size="15" font-weight="bold" fill="#4285F4">Google Cloud Platform · proyecto: deteccion-fraude</text>
+
+  <!-- Encabezados de columnas -->
+  <text x="165"  y="140" text-anchor="middle" font-size="12" fill="#5f6368" letter-spacing="2">GENERACIÓN</text>
+  <text x="430"  y="140" text-anchor="middle" font-size="12" fill="#5f6368" letter-spacing="2">INGESTA</text>
+  <text x="695"  y="140" text-anchor="middle" font-size="12" fill="#5f6368" letter-spacing="2">PROCESAMIENTO</text>
+  <text x="985"  y="140" text-anchor="middle" font-size="12" fill="#5f6368" letter-spacing="2">ALMACENAMIENTO Y ANALÍTICA</text>
+  <text x="1340" y="140" text-anchor="middle" font-size="12" fill="#5f6368" letter-spacing="2">VISUALIZACIÓN</text>
+
+  <!-- ============ TARJETAS FILA 1 ============ -->
+  <!-- A: Cloud Run / Generador -->
+  <g>
+    <rect x="70" y="160" width="190" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-run" transform="translate(141,170) scale(1.0)"/>
+    <text x="165" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Cloud Run</text>
+    <text x="165" y="261" text-anchor="middle" font-size="11" fill="#5f6368">Generador de transacciones</text>
+    <text x="165" y="276" text-anchor="middle" font-size="11" fill="#5f6368">(simulador Python)</text>
+  </g>
+
+  <!-- B: Pub/Sub transacciones -->
+  <g>
+    <rect x="335" y="160" width="190" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-pubsub" transform="translate(406,170)"/>
+    <text x="430" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Pub/Sub</text>
+    <text x="430" y="261" text-anchor="middle" font-size="11" fill="#5f6368">Tópico:</text>
+    <text x="430" y="276" text-anchor="middle" font-size="11" font-family="monospace" fill="#1A73E8">transacciones-stream</text>
+  </g>
+
+  <!-- C: Dataflow -->
+  <g>
+    <rect x="600" y="160" width="190" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-dataflow" transform="translate(671,170)"/>
+    <text x="695" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Dataflow</text>
+    <text x="695" y="261" text-anchor="middle" font-size="11" fill="#5f6368">Apache Beam streaming</text>
+    <text x="695" y="276" text-anchor="middle" font-size="11" fill="#5f6368">reglas + ventanas de 5 min</text>
+  </g>
+
+  <!-- D: BigQuery -->
+  <g>
+    <rect x="880" y="160" width="210" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-bigquery" transform="translate(961,168)"/>
+    <text x="985" y="238" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">BigQuery</text>
+    <text x="985" y="256" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1A73E8">fraude.transacciones</text>
+    <text x="985" y="271" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1A73E8">fraude.alertas</text>
+    <text x="985" y="286" text-anchor="middle" font-size="10.5" font-family="monospace" fill="#1A73E8">fraude.transacciones_error</text>
+  </g>
+
+  <!-- E: Looker Studio -->
+  <g>
+    <rect x="1240" y="160" width="200" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-looker" transform="translate(1316,170)"/>
+    <text x="1340" y="242" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Looker Studio</text>
+    <text x="1340" y="261" text-anchor="middle" font-size="11" fill="#5f6368">Dashboard de monitoreo</text>
+    <text x="1340" y="276" text-anchor="middle" font-size="11" fill="#5f6368">de fraude en tiempo real</text>
+  </g>
+
+  <!-- ============ TARJETAS FILA 2 ============ -->
+  <!-- F: Cloud Storage -->
+  <g>
+    <rect x="335" y="470" width="190" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-storage" transform="translate(406,480)"/>
+    <text x="430" y="552" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Cloud Storage</text>
+    <text x="430" y="571" text-anchor="middle" font-size="11" fill="#5f6368">Staging y archivos</text>
+    <text x="430" y="586" text-anchor="middle" font-size="11" fill="#5f6368">temporales de Dataflow</text>
+  </g>
+
+  <!-- G: Pub/Sub alertas -->
+  <g>
+    <rect x="600" y="470" width="190" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-pubsub" transform="translate(671,480)"/>
+    <text x="695" y="552" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Pub/Sub</text>
+    <text x="695" y="571" text-anchor="middle" font-size="11" fill="#5f6368">Tópico:</text>
+    <text x="695" y="586" text-anchor="middle" font-size="11" font-family="monospace" fill="#1A73E8">alertas-fraude</text>
+  </g>
+
+  <!-- H: Cloud Functions -->
+  <g>
+    <rect x="880" y="470" width="210" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-functions" transform="translate(961,480)"/>
+    <text x="985" y="552" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">Cloud Functions</text>
+    <text x="985" y="571" text-anchor="middle" font-size="11" font-family="monospace" fill="#1A73E8">procesar-alerta-fraude</text>
+    <text x="985" y="586" text-anchor="middle" font-size="11" fill="#5f6368">registra alerta + log (2ª gen)</text>
+  </g>
+
+  <!-- I: BigQuery ML -->
+  <g>
+    <rect x="1240" y="470" width="200" height="140" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+    <use xlink:href="#ic-bqml" transform="translate(1316,478)"/>
+    <text x="1340" y="552" text-anchor="middle" font-size="15" font-weight="bold" fill="#202124">BigQuery ML</text>
+    <text x="1340" y="571" text-anchor="middle" font-size="11" font-family="monospace" fill="#1A73E8">modelo_fraude</text>
+    <text x="1340" y="586" text-anchor="middle" font-size="11" fill="#5f6368">regresión logística</text>
+  </g>
+
+  <!-- ============ FLECHAS ============ -->
+  <!-- 1: A -> B -->
+  <line x1="260" y1="230" x2="330" y2="230" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="295" y="252" text-anchor="middle" font-size="10.5" fill="#5f6368">eventos JSON</text>
+  <circle cx="295" cy="212" r="12" fill="#1A73E8"/><text x="295" y="217" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1</text>
+
+  <!-- 2: B -> C -->
+  <line x1="525" y1="230" x2="595" y2="230" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="560" y="252" text-anchor="middle" font-size="10.5" fill="#5f6368">suscripción</text>
+  <circle cx="560" cy="212" r="12" fill="#1A73E8"/><text x="560" y="217" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">2</text>
+
+  <!-- 3: C -> D -->
+  <line x1="790" y1="230" x2="875" y2="230" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="833" y="252" text-anchor="middle" font-size="10.5" fill="#5f6368">todas las transacciones</text>
+  <text x="833" y="265" text-anchor="middle" font-size="10.5" fill="#5f6368">+ errores (dead letter)</text>
+  <circle cx="833" cy="212" r="12" fill="#1A73E8"/><text x="833" y="217" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">3</text>
+
+  <!-- 8: D -> E -->
+  <line x1="1090" y1="230" x2="1235" y2="230" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="1162" y="252" text-anchor="middle" font-size="10.5" fill="#5f6368">consultas en vivo</text>
+  <circle cx="1162" cy="212" r="12" fill="#1A73E8"/><text x="1162" y="217" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">8</text>
+
+  <!-- 4: C -> G (vertical) -->
+  <line x1="695" y1="300" x2="695" y2="465" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="705" y="390" font-size="10.5" fill="#5f6368">solo sospechosas</text>
+  <circle cx="675" cy="385" r="12" fill="#1A73E8"/><text x="675" y="390" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
+
+  <!-- 5: G -> H -->
+  <line x1="790" y1="540" x2="875" y2="540" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="833" y="562" text-anchor="middle" font-size="10.5" fill="#5f6368">activa la función</text>
+  <circle cx="833" cy="522" r="12" fill="#1A73E8"/><text x="833" y="527" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
+
+  <!-- 6: H -> D (vertical hacia arriba) -->
+  <line x1="985" y1="465" x2="985" y2="305" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)"/>
+  <text x="995" y="345" font-size="10.5" fill="#5f6368">registra en fraude.alertas</text>
+  <circle cx="965" cy="340" r="12" fill="#1A73E8"/><text x="965" y="345" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">6</text>
+
+  <!-- 7: D <-> I (doble sentido) -->
+  <path d="M1050 300 L1050 385 L1340 385 L1340 465" fill="none" stroke="#5f6368" stroke-width="2.5" marker-end="url(#flecha)" marker-start="url(#flechaInicio)"/>
+  <text x="1200" y="378" text-anchor="middle" font-size="10.5" fill="#5f6368">entrena / predice (scoring batch)</text>
+  <circle cx="1200" cy="402" r="12" fill="#1A73E8"/><text x="1200" y="407" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">7</text>
+
+  <!-- C -> F: staging (sin número, punteada) -->
+  <path d="M640 300 L640 375 L430 375 L430 465" fill="none" stroke="#9AA0A6" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#flecha)"/>
+  <text x="520" y="368" text-anchor="middle" font-size="10.5" fill="#9AA0A6">staging / temp</text>
+
+  <!-- ============ LEYENDA ============ -->
+  <rect x="70" y="650" width="1370" height="185" rx="10" fill="#ffffff" stroke="#dadce0" stroke-width="1.5"/>
+  <text x="90" y="680" font-size="14" font-weight="bold" fill="#202124">Flujo de datos</text>
+
+  <text x="90"  y="708" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">1.</tspan> El generador publica transacciones simuladas (JSON) al tópico de Pub/Sub.</text>
+  <text x="90"  y="732" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">2.</tspan> Dataflow consume el stream mediante una suscripción y valida cada mensaje.</text>
+  <text x="90"  y="756" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">3.</tspan> Todas las transacciones evaluadas se escriben en BigQuery; las inválidas van a la tabla dead-letter.</text>
+  <text x="90"  y="780" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">4.</tspan> Las transacciones sospechosas (reglas y ráfagas por ventana) se publican al tópico de alertas.</text>
+
+  <text x="780" y="708" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">5.</tspan> Cada alerta activa la Cloud Function por evento.</text>
+  <text x="780" y="732" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">6.</tspan> La función registra la alerta en BigQuery y emite un log para notificación.</text>
+  <text x="780" y="756" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">7.</tspan> BigQuery ML entrena el modelo y hace scoring de lo que las reglas no detectan.</text>
+  <text x="780" y="780" font-size="12" fill="#3c4043"><tspan font-weight="bold" fill="#1A73E8">8.</tspan> Looker Studio consulta BigQuery y muestra el dashboard en tiempo real.</text>
+</svg>
